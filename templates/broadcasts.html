@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Uitzendingen - Dutch News Dashboard</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <header>
+        <div class="header-top">
+            <h1><a href="/" class="title-link">Dutch News Dashboard</a></h1>
+            <button onclick="location.reload()">Vernieuwen</button>
+        </div>
+        <nav class="menu-bar">
+            {% for page in pages %}
+            <a href="/{{ page.slug }}" class="menu-link {% if active_page == page.slug %}active{% endif %}">{{ page.label }}</a>
+            {% endfor %}
+        </nav>
+        <div class="logo-bar">
+            {% for col in columns %}
+            <div class="logo-cell" style="border-bottom: 3px solid {{ col.color }};">
+                <img src="{{ url_for('static', filename=col.logo) }}" alt="{{ col.name }}" class="source-logo">
+            </div>
+            {% endfor %}
+        </div>
+    </header>
+    <main class="dashboard">
+        {% for col in columns %}
+        <section class="column">
+            {% for video in col.videos %}
+            <div class="video-card">
+                <div class="video-embed">
+                    <iframe src="https://www.youtube.com/embed/{{ video.video_id }}" allowfullscreen loading="lazy"></iframe>
+                </div>
+                <div class="video-card-body">
+                    <h3>{{ video.title }}</h3>
+                    <time>{{ video.published }}</time>
+                </div>
+            </div>
+            {% endfor %}
+            {% if not col.videos %}
+            <div class="empty-state">Geen uitzendingen gevonden</div>
+            {% endif %}
+        </section>
+        {% endfor %}
+    </main>
+</body>
+</html>

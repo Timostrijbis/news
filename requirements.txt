@@ -1,0 +1,5 @@
+flask
+feedparser
+requests
+newspaper4k
+lxml_html_clean

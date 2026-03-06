@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ title }} - Dutch News Dashboard</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <header>
+        <div class="header-top">
+            <h1><a href="/" class="title-link">Dutch News Dashboard</a></h1>
+            <a href="/" class="back-btn">Terug naar dashboard</a>
+        </div>
+        <nav class="menu-bar">
+            {% for page in pages %}
+            <a href="/{{ page.slug }}" class="menu-link">{{ page.label }}</a>
+            {% endfor %}
+        </nav>
+    </header>
+    <article class="article-page">
+        <h1 class="article-title">{{ title }}</h1>
+        <div class="article-meta">
+            {% if authors %}
+            <span>{{ authors | join(', ') }}</span>
+            {% endif %}
+            {% if published %}
+            <time>{{ published.strftime('%d-%m-%Y %H:%M') }}</time>
+            {% endif %}
+            <a href="{{ source_url }}" target="_blank" rel="noopener">Bekijk origineel</a>
+        </div>
+        {% if image %}
+        <img src="{{ image }}" alt="" class="article-image">
+        {% endif %}
+        <div class="article-body">
+            {% for paragraph in text.split('\n\n') %}
+            {% if paragraph.strip() %}
+            <p>{{ paragraph }}</p>
+            {% endif %}
+            {% endfor %}
+        </div>
+    </article>
+</body>
+</html>

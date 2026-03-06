@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dutch News Dashboard</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <header>
+        <div class="header-top">
+            <h1>{% if active_page %}<a href="/" class="title-link">Dutch News Dashboard</a>{% else %}Dutch News Dashboard{% endif %}</h1>
+            <button onclick="location.reload()">Vernieuwen</button>
+        </div>
+        <nav class="menu-bar">
+            {% for page in pages %}
+            <a href="/{{ page.slug }}" class="menu-link {% if active_page == page.slug %}active{% endif %}">{{ page.label }}</a>
+            {% endfor %}
+        </nav>
+        <div class="logo-bar">
+            {% for col in columns %}
+            <div class="logo-cell" style="border-bottom: 3px solid {{ col.color }};">
+                <img src="{{ url_for('static', filename=col.logo) }}" alt="{{ col.name }}" class="source-logo">
+            </div>
+            {% endfor %}
+        </div>
+    </header>
+    <main class="dashboard">
+        {% for col in columns %}
+        <section class="column">
+            {% for article in col.articles %}
+            <a href="/article?url={{ article.link | urlencode }}" class="card">
+                {% if article.image %}
+                <img src="{{ article.image }}" alt="" loading="lazy">
+                {% endif %}
+                <div class="card-body">
+                    <h3>{{ article.title }}</h3>
+                    <p class="summary">{{ article.summary | striptags | truncate(120) }}</p>
+                    <time>{{ article.published }}</time>
+                </div>
+            </a>
+            {% endfor %}
+            {% if not col.articles %}
+            <div class="empty-state">Geen artikelen gevonden</div>
+            {% endif %}
+        </section>
+        {% endfor %}
+    </main>
+</body>
+</html>
